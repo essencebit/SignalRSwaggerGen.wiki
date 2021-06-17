@@ -28,7 +28,7 @@ Second and last we add **SignalRSwaggerGen.SignalRSwaggerGen** class as document
     services.AddSwaggerGen(options =>
     {
         options.SwaggerDoc("v1", new OpenApiInfo { Title = "Some API v1", Version = "v1" });
-        options.DocumentFilter<SignalRSwaggerGen.SignalRSwaggerGen>(typeof(SomeHub).Assembly, typeof(SomeHubFromAnotherAssembly).Assembly);
+        options.DocumentFilter<SignalRSwaggerGen.SignalRSwaggerGen>(new List<Assembly> { typeof(SomeHub).Assembly, typeof(SomeHubFromAnotherAssembly).Assembly });
     });
 
 Also it's worth mentioning that there are some placeholders defined in **SignalRSwaggerGen.Constants** class which are automatically replaced during documentation generation. **Constants.HubNamePlaceholder** in "_path_" parameter of **SignalRHub** attribute will be replaced with the name of the class holding this attribute. **Constants.MethodNamePlaceholder** in "_name_" parameter of **SignalRMethod** attribute will be replaced with the name of the method holding this attribute.
