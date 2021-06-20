@@ -33,11 +33,11 @@ Second and last we add **SignalRSwaggerGen.SignalRSwaggerGen** class as document
 
 Also it's worth mentioning that there are some placeholders defined in **SignalRSwaggerGen.Constants** class which are automatically replaced during documentation generation. **Constants.HubNamePlaceholder** in "_path_" parameter of **SignalRHub** attribute will be replaced with the name of the class holding this attribute. **Constants.MethodNamePlaceholder** in "_name_" parameter of **SignalRMethod** attribute will be replaced with the name of the method holding this attribute.
 
-Aditionally we can dinamically map hubs to their paths using constants from **SignalRSwaggerGen.Constants** class like this:
+Additionally we can dynamically map hubs to their paths using constants from **SignalRSwaggerGen.Constants** class like this:
 
     app.UseEndpoints(x =>
     {
         x.MapHub<SomeHub>(typeof(SomeHub).GetCustomAttribute<SignalRHubAttribute>().Path.Replace(Constants.HubNamePlaceholder, typeof(SomeHub).Name));
     });
 
-Hope this tutorial and package helped you. Good luck! :)
+Hope this tutorial and package helps you. Good luck! :)
