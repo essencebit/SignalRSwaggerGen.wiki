@@ -34,7 +34,7 @@ _Strongly typed hub_
         Task SomeMethod(int arg1, object arg2);
     }
     
-    public class SomeSomeStronglyTypedHub : Hub<ISomeStronglyTypedHub>
+    public class SomeStronglyTypedHub : Hub<ISomeStronglyTypedHub>
     {
         public async Task SomeMethod(int arg1, object arg2)
         {
