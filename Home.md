@@ -55,4 +55,9 @@ That's it!
 
 For more complex scenarios, please check the XML documentation of the API.
 
-Hope this tutorial and package helps you. Good luck! :)
+### For Swagger CLI users
+Please make sure you explicitly specify the assemblies to be scanned by SignalRSwaggerGen, because by default only the entry assembly will be scanned, and the entry assembly will be the one of the Swagger CLI tool, which obviously does not contain any hubs. You can specify the assemblies like this:
+
+    options.AddSignalRSwaggerGen(ssgOptions => ssgOptions.ScanAssemblies(...));
+
+**Hope this tutorial and package helps you. Good luck! :)**
