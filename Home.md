@@ -4,7 +4,7 @@ Nuget link: https://www.nuget.org/packages/SignalRSwaggerGen/
 
 This package can be used to generate Swagger documentation for SignalR hubs.
 
-### USAGE
+### Usage
 
 Let's look at the most simple example of how we can use this package to enable Swagger documentation for our SignalR hubs.
 
