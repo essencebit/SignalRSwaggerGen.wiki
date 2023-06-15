@@ -15,14 +15,9 @@ _Simple hub_
     [SignalRHub]
     public class SomeHub : Hub
     {
-        public async Task SomeMethod(int arg1, object arg2, [SignalRHidden] CancellationToken cancellationToken = default)
+        public async Task Send(int arg1, string arg2, [SignalRHidden] CancellationToken ct = default)
         {
-            await Clients.All.SendAsync(nameof(SomeMethod), arg1, arg2, cancellationToken);
-        }
-
-        public async Task SomeOtherMethod(int arg1, object arg2, [SignalRHidden] CancellationToken cancellationToken = default)
-        {
-            await Clients.All.SendAsync(nameof(SomeOtherMethod), arg1, arg2, cancellationToken);
+            await Clients.All.SendAsync("Receive", arg1, arg2, ct);
         }
     }
 
@@ -31,14 +26,14 @@ _Strongly typed hub_
     [SignalRHub]
     public interface ISomeStronglyTypedHub
     {
-        Task SomeMethod(int arg1, object arg2);
+        Task Receive(int arg1, string arg2);
     }
     
     public class SomeStronglyTypedHub : Hub<ISomeStronglyTypedHub>
     {
-        public async Task SomeMethod(int arg1, object arg2)
+        public async Task Send(int arg1, string arg2)
         {
-            await Clients.All.SomeMethod(arg1, arg2);
+            await Clients.All.Receive(arg1, arg2);
         }
     }
 
