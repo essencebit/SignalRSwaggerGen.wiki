@@ -1,2 +1,2 @@
-If you're willing to support my work, you can do it [here](https://www.patreon.com/dorinmocan?fan_landing=true). Also please toss a star for this repo. Thanks so much!
+If you want us to be colleagues and collaborate, and B2B works for you, please reach out [here](https://www.linkedin.com/in/dorin-mocan/). Also please toss a star for this repo. Thanks so much# !
 
